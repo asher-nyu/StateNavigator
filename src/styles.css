@@ -1,0 +1,297 @@
+:root {
+    --TransparentBackground: #FFFFFF;
+    --PACIFIC: #F2672BFF;
+    --MOUNTAIN: #1FAB4AFF;
+    --CENTRAL: #F1C83EFF;
+    --EASTERN: #EE1B2EFF;
+    --ALASKA: #0098D4FF;
+    --HAWAII: #AA378CFF;
+    --Non-contiguous: #A9A9A9;
+    --Hover: #1F2937;
+    --Ink: #172033;
+    --Muted: #687386;
+    --Panel: rgba(255, 255, 255, 0.92);
+    --Border: rgba(23, 32, 51, 0.12);
+    --Shadow: 0 24px 70px rgba(28, 39, 58, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 320px;
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    color: var(--Ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        linear-gradient(135deg, rgba(242, 103, 43, 0.12), transparent 32%),
+        linear-gradient(225deg, rgba(0, 152, 212, 0.12), transparent 34%),
+        #f6f8fb;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+.app-shell {
+    --frame-width: min(calc(100vw - clamp(24px, 4vw, 56px)), 1240px);
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(14px, 1.6vw, 22px);
+    width: 100vw;
+    height: 100vh;
+    padding: clamp(16px, 2vw, 28px);
+}
+
+.app-header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: var(--frame-width);
+    margin: 0 auto;
+    padding: 14px 16px;
+    border: 1px solid var(--Border);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 16px 40px rgba(28, 39, 58, 0.08);
+    backdrop-filter: blur(18px);
+}
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+}
+
+.brand-logo {
+    display: block;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: inset 0 0 0 1px rgba(23, 32, 51, 0.14);
+}
+
+h1,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.1;
+    font-weight: 750;
+    letter-spacing: 0;
+}
+
+.brand-lockup p {
+    margin-top: 4px;
+    color: var(--Muted);
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.region-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    gap: 7px;
+    padding: 6px 9px;
+    border: 1px solid rgba(23, 32, 51, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.76);
+    color: #273244;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.legend-swatch.pacific {
+    background: var(--PACIFIC);
+}
+
+.legend-swatch.mountain {
+    background: var(--MOUNTAIN);
+}
+
+.legend-swatch.central {
+    background: var(--CENTRAL);
+}
+
+.legend-swatch.eastern {
+    background: var(--EASTERN);
+}
+
+.map-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--frame-width);
+    min-width: 0;
+    min-height: 0;
+}
+
+.map-panel {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: min(calc(100vh - clamp(132px, 16vh, 184px)), 720px);
+    min-height: 360px;
+    padding: clamp(14px, 2.4vw, 36px);
+    border: 1px solid var(--Border);
+    border-radius: 8px;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88)),
+        radial-gradient(circle at 50% 45%, rgba(31, 171, 74, 0.07), transparent 54%);
+    box-shadow: var(--Shadow);
+}
+
+#us-map {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 1120px;
+    max-height: 655px;
+    overflow: visible;
+    filter: drop-shadow(0 18px 24px rgba(23, 32, 51, 0.14));
+}
+
+path,
+circle {
+    transition: fill 140ms ease, filter 140ms ease;
+}
+
+path:hover:not(#NonContiguous) {
+    stroke-width: 0;
+    stroke-linejoin: round;
+    fill: var(--Hover) !important;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 2px rgba(23, 32, 51, 0.2));
+}
+
+#NonContiguous {
+    fill: none !important;
+    stroke: var(--Non-contiguous) !important;
+    cursor: default;
+}
+
+#info-box {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    min-width: 156px;
+    max-width: min(260px, calc(100vw - 24px));
+    padding: 10px 12px;
+    border: 1px solid rgba(23, 32, 51, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--Ink);
+    font-size: 13px;
+    line-height: 1.45;
+    box-shadow: 0 18px 42px rgba(23, 32, 51, 0.22);
+    pointer-events: none;
+    backdrop-filter: blur(14px);
+}
+
+#info-box div:first-child {
+    color: var(--Muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#info-box div:not(:first-child) {
+    margin-top: 2px;
+    font-weight: 650;
+}
+
+@media (max-width: 860px) {
+    body {
+        overflow: auto;
+    }
+
+    .app-shell {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    .app-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .region-legend {
+        justify-content: flex-start;
+    }
+
+    .map-stage {
+        min-height: 0;
+    }
+
+    .map-panel {
+        height: min(58vh, 620px);
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 560px) {
+    .app-shell {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .app-header {
+        padding: 12px;
+    }
+
+    .brand-lockup {
+        gap: 10px;
+    }
+
+    .brand-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .map-panel {
+        min-height: 320px;
+        padding: 10px;
+    }
+}

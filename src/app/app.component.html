@@ -1,0 +1,42 @@
+<div class="app-shell">
+  <header class="app-header" aria-label="StateNavigator">
+    <div class="brand-lockup">
+      <img class="brand-logo" [src]="faviconSvgDataUrl" alt="" aria-hidden="true">
+      <div>
+        <h1>StateNavigator</h1>
+        <p>U.S. state capitals by time zone region</p>
+      </div>
+    </div>
+    <div class="region-legend" aria-label="Map color legend">
+      <span class="legend-item"><span class="legend-swatch pacific"></span>Pacific</span>
+      <span class="legend-item"><span class="legend-swatch mountain"></span>Mountain</span>
+      <span class="legend-item"><span class="legend-swatch central"></span>Central</span>
+      <span class="legend-item"><span class="legend-swatch eastern"></span>Eastern</span>
+    </div>
+  </header>
+
+  <main class="map-stage">
+    <section class="map-panel" aria-label="United States map">
+      <div id="info-box"></div>
+      <svg id="us-map" preserveAspectRatio="xMidYMid meet" viewBox="158.2 103.2 959 593" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          @for (statePath of statePaths; track statePath.id) {
+            <path [attr.d]="statePath.path"
+                  [attr.data-info]="statePath.info"
+                  [attr.fill]="statePath.fill"
+                  [attr.id]="statePath.id" />
+          }
+          <circle [attr.cx]="dcMarker.cx"
+                  [attr.cy]="dcMarker.cy"
+                  [attr.data-info]="dcMarker.info"
+                  [attr.fill]="dcMarker.fill"
+                  [attr.id]="dcMarker.id"
+                  [attr.r]="dcMarker.radius"
+                  [attr.stroke]="dcMarker.stroke"
+                  [attr.stroke-width]="dcMarker.strokeWidth" />
+          <path [attr.d]="nonContiguousPath" id="NonContiguous" stroke-width="2" />
+        </g>
+      </svg>
+    </section>
+  </main>
+</div>
